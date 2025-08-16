@@ -1,0 +1,35 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Đảm bảo nội dung chiếm toàn bộ chiều cao */
+}
+
+/* Add these styles to your global styles.css */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+app-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* This ensures the main content takes up available space */
+main, .main-content {
+    flex: 1 0 auto;
+}
+
+/* This ensures the footer doesn't overlap with content */
+app-footer {
+    flex-shrink: 0;
+}

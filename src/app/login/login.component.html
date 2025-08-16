@@ -1,0 +1,64 @@
+<div class="content">
+    <div class="container">
+        <div class="tabs">
+            <span class="tab active">Đăng nhập</span>
+                    <span class="tab"><a routerLink="/register" style="text-decoration: none; color: inherit;">Đăng ký</a></span>
+        </div>
+        <div id="login-form" class="form-section">
+            <form (ngSubmit)="login()">
+                <input type="email" [(ngModel)]="usernameOrEmail" name="email" placeholder="Vui lòng nhập email của bạn" required>
+                <input type="password" [(ngModel)]="password" name="password" placeholder="Vui lòng nhập mật khẩu" required>
+                <p class="recaptcha-text">
+                    This site is protected by reCAPTCHA and the Google 
+                    <a href="https://policies.google.com/privacy">Privacy Policy</a> and 
+                    <a href="https://policies.google.com/terms">Terms of Service</a> apply.
+                </p>
+                <button type="submit" class="login-btn">ĐĂNG NHẬP</button>
+                <div class="links">
+                    <div class="links-row">
+                        <a href="#" (click)="toggleForgotPasswordPopup(); $event.preventDefault();">Quên mật khẩu?</a>
+                        <a routerLink="/register">Đăng ký</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Quên Mật Khẩu -->
+<div *ngIf="showForgotPasswordPopup" class="popup">
+    <div class="popup-content">
+        <span class="close-popup" (click)="toggleForgotPasswordPopup()">&times;</span>
+        <h2>Quên mật khẩu</h2>
+        <p>Vui lòng nhập email của bạn để nhận mã xác nhận</p>
+        <input type="email" [(ngModel)]="forgotEmail" placeholder="Nhập email của bạn" required>
+        <button (click)="handleForgotPassword()" class="login-btn">Gửi mã xác nhận</button>
+    </div>
+</div>
+
+<!-- Token Verification Popup -->
+<div id="tokenVerificationPopup" class="popup">
+    <div class="popup-content">
+        <span class="close-popup">&times;</span>
+        <h2>Xác nhận mã token</h2>
+        <p>Vui lòng nhập mã token đã được gửi đến email của bạn</p>
+        <form id="tokenVerificationForm">
+            <input type="text" id="tokenInput" name="token" placeholder="Nhập mã token" required>
+            <button type="submit" class="login-btn" id="tokenSubmitBtn">Xác nhận</button>
+        </form>
+    </div>
+</div>
+
+<!-- New Password Popup -->
+<div id="newPasswordPopup" class="popup">
+    <div class="popup-content">
+        <span class="close-popup">&times;</span>
+        <h2>Đổi mật khẩu mới</h2>
+        <p>Vui lòng nhập mật khẩu mới của bạn</p>
+        <form id="newPasswordForm">
+            <input type="password" id="newPassword" name="newPassword" placeholder="Nhập mật khẩu mới" required>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Xác nhận mật khẩu mới" required>
+            <button type="submit" class="login-btn">Đổi mật khẩu</button>
+        </form>
+    </div>
+</div>

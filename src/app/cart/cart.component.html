@@ -1,0 +1,62 @@
+<div class="cart"><img src="assets/images/cart.png"> GIỎ HÀNG</div>
+<div class="cart-container">
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>SẢN PHẨM</th>
+                <th>SỐ LƯỢNG</th>
+                <th>ĐƠN GIÁ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of items; let i = index">
+                <td>
+                    <input type="checkbox" [(ngModel)]="item.selected">
+                </td>
+                <td class="product-info">
+                    <div class="product-image">
+                        <img [src]="item.image" alt="{{ item.title }}">
+                    </div>
+                    <div>
+                        <p>{{ item.title }}</p>
+                        <p>{{ item.color.name }}</p>
+                        <p>{{ item.size }}</p>
+                    </div>
+                </td>
+                <td>
+                    <div class="quantity">
+                        <button class="quantity-button" (click)="decreaseQuantity(item)">-</button>
+                        <span class="quantity-value">{{ item.quantity }}</span>
+                        <button class="quantity-button" (click)="increaseQuantity(item)">+</button>
+                    </div>
+                </td>
+                <td><span id="price">{{ item.price | number:'1.0-0' }}đ</span></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4">
+                    <button class="remove-selected-btn" (click)="removeSelectedItems()">XÓA SẢN PHẨM</button>
+                </th>
+            </tr>
+            <tr>
+                <th>TỔNG SỐ LƯỢNG:</th>
+                <th></th>
+                <th></th>
+                <th><span id="total-quantity">{{ getTotalQuantity() }}</span></th>
+            </tr>
+            <tr>
+                <th>TỔNG TIỀN:</th>
+                <th></th>
+                <th></th>
+                <th><span id="total-price">{{ getTotalPrice() | number:'1.0-0' }}đ</span></th>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <button class="checkout-btn" (click)="checkout()">THANH TOÁN</button>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

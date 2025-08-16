@@ -1,0 +1,166 @@
+<section class="hero">
+  <div class="hero__banner">
+    <img *ngFor="let image of bannerImages; let i = index" 
+         [src]="image" 
+         [alt]="'Banner ' + (i + 1)"
+         class="hero__image"
+         [class.hero__image--active]="currentSlide === i">
+    
+    <div class="hero__controls">
+      <button class="hero__button" (click)="prevSlide()">❮</button>
+      <button class="hero__button" (click)="nextSlide()">❯</button>
+    </div>
+
+    <div class="hero__dots">
+      <div *ngFor="let image of bannerImages; let i = index" 
+           class="hero__dot" 
+           [class.hero__dot--active]="currentSlide === i"
+           (click)="goToSlide(i)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <!-- Best Sellers Section -->
+  <section class="products">
+    <h2 class="collections__title">BEST SELLERS</h2>
+
+    <div class="products__grid" *ngIf="!isLoading && !error">
+        <div class="products__item" *ngFor="let product of filteredProducts" [class.sale]="product.sale" (click)="navigateToDetail(product.id)">
+            <div class="product-link">
+                <div class="product__image-container">
+                    <div class="product__image" 
+                         (mouseenter)="showSecondImage(product)"
+                         (mouseleave)="showFirstImage(product)">
+                        <img [src]="getDisplayImage(product)" 
+                             [alt]="product.name" 
+                             class="product-img">
+                    </div>
+                    <span class="sale-badge" *ngIf="product.sale">SALE</span>
+                </div>
+                <div class="products__info">
+                    <h3>{{ product.name }}</h3>
+                    <div class="products__price">
+                        <div class="price-wrapper">
+                            <span class="current-price" [class.sale]="product.sale">{{ product.price | number:'1.0-0' }}đ</span>
+                            <span class="sale-price" *ngIf="product.sale">{{ product.sale | number:'1.0-0' }}đ</span>
+                        </div>
+                    </div>
+                    <div class="products__details">
+                        <span class="stock" [class.in-stock]="product.Stock === 'Còn hàng'">{{ product.Stock }}</span>
+                        <span class="size">{{ product.Size }}</span>
+                    </div>
+                    <div class="product__colors">
+                        <span class="color-label">Màu:</span>
+                        <span class="color-value">{{ product.colors }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" *ngIf="isLoading">
+        <div class="loading-spinner"></div>
+        <p>Đang tải sản phẩm...</p>
+    </div>
+
+    <div class="error-message" *ngIf="error">
+        <p>{{ error }}</p>
+        <button (click)="retryLoading()" class="retry-button">Thử lại</button>
+    </div>
+
+    <div class="no-products" *ngIf="!isLoading && !error && filteredProducts.length === 0">
+        <p>Không tìm thấy sản phẩm nào</p>
+    </div>
+
+    <div class="products__more" *ngIf="products.length > 8">
+        <button class="products__button" (click)="viewMore()">Xem thêm sản phẩm →</button>
+    </div>
+  </section>
+
+  <!-- Hot Items Section -->
+  <section class="products">
+    <h2 class="collections__title">HOT ITEMS</h2>
+
+    <div class="products__grid" *ngIf="!isHotLoading && !hotError">
+        <div class="products__item" *ngFor="let product of filteredHotItems" [class.sale]="product.sale" (click)="navigateToDetail(product.id)">
+            <div class="product-link">
+                <div class="product__image-container">
+                    <div class="product__image" 
+                         (mouseenter)="showSecondImage(product)"
+                         (mouseleave)="showFirstImage(product)">
+                        <img [src]="getDisplayImage(product)" 
+                             [alt]="product.name" 
+                             class="product-img">
+                    </div>
+                    <span class="sale-badge" *ngIf="product.sale">SALE</span>
+                </div>
+                <div class="products__info">
+                    <h3>{{ product.name }}</h3>
+                    <div class="products__price">
+                        <div class="price-wrapper">
+                            <span class="current-price" [class.sale]="product.sale">{{ product.price | number:'1.0-0' }}đ</span>
+                            <span class="sale-price" *ngIf="product.sale">{{ product.sale | number:'1.0-0' }}đ  </span>
+                        </div>
+                    </div>
+                    <div class="products__details">
+                        <span class="stock" [class.in-stock]="product.Stock === 'Còn hàng'">{{ product.Stock }}</span>
+                        <span class="size">{{ product.Size }}</span>
+                    </div>
+                    <div class="product__colors">
+                        <span class="color-label">Màu:</span>
+                        <span class="color-value">{{ product.colors }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" *ngIf="isHotLoading">
+        <div class="loading-spinner"></div>
+        <p>Đang tải sản phẩm...</p>
+    </div>
+
+    <div class="error-message" *ngIf="hotError">
+        <p>{{ hotError }}</p>
+        <button (click)="retryHotLoading()" class="retry-button">Thử lại</button>
+    </div>
+
+    <div class="no-products" *ngIf="!isHotLoading && !hotError && filteredHotItems.length === 0">
+        <p>Không tìm thấy sản phẩm nào</p>
+    </div>
+
+    <div class="products__more" *ngIf="hotItems.length > 8">
+        <button class="products__button" (click)="viewMoreHot()">Xem thêm sản phẩm →</button>
+    </div>
+  </section>
+
+  <!-- Collections Section -->
+  <section class="collections">
+    <h2 class="collections__title">COLLECTIONS</h2>
+    
+    <div class="collections__grid">
+        <div *ngFor="let collection of collections" class="collections__item">
+            <a [routerLink]="['/collection', collection.id]" class="collections__link">
+                <div class="collections__banner">
+                    <img [src]="collection.img" 
+                         [alt]="collection.name" 
+                         class="collections__image">
+                </div>
+                
+                <div class="collections__content">
+                    <div class="collections__info">
+                        <h3 class="collections__name">{{collection.name}}</h3>
+                        <p class="collections__description">{{collection.description}}</p>
+                    </div>
+                    <div class="collections__action">
+                        <span class="collections__explore">Khám phá bộ sưu tập</span>
+                        <span class="collections__arrow">→</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+  </section>
+</main>

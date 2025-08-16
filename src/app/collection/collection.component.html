@@ -1,0 +1,21 @@
+<div class="collections-container">
+    <div class="collections-header">
+        <h1>COLLECTIONS</h1>
+    </div>
+
+    <div class="collections-grid">
+        <div class="collection-card" *ngFor="let collection of collections">
+            <div class="collection-image" (click)="navigateToCollection(collection.id)">
+                <img [src]="collection.img" [alt]="collection.name">
+            </div>
+            <div class="collection-info">
+                <h3 class="collection-name">{{ collection.name }}</h3>
+                <p class="description">{{ collection.description }}</p>
+                <a class="explore-link" (click)="navigateToCollection(collection.id)">
+                    Khám phá bộ sưu tập
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

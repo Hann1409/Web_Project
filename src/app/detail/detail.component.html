@@ -1,0 +1,232 @@
+<div class="shop">
+    <div class="product-detail" *ngIf="!isLoading && !error && product">
+        <!-- Gallery Section -->
+        <div class="product-gallery">
+            <div class="thumbnail-list">
+                <div class="thumbnail" *ngFor="let img of productImages">
+                    <img [src]="img" 
+                         [alt]="product?.name" 
+                         (click)="changeImage(img)" 
+                         [class.active]="currentImage === img">
+                </div>
+            </div>
+            <div class="main-image">
+                <img [src]="currentImage" [alt]="product?.name">
+            </div>
+            <div class="sale-badge" *ngIf="product?.sale">SALE</div>
+        </div>
+
+        <!-- Product Info Section -->
+        <div class="product-info">
+            <h1 class="product-title">{{ product?.name }}</h1>
+            <div class="product-meta">
+                <span class="product-id">Mã sản phẩm: {{ product?.id }}</span>
+                <span class="product-stock">Tình trạng: {{ product?.Stock }}</span>
+            </div>
+
+            <div class="product-price">
+                <div class="price-main">
+                    <span class="price-label">Giá:</span>
+                    <div class="price-wrapper">
+                        <span class="current-price" [class.sale]="product.sale">{{ product.price | number:'1.0-0' }}đ</span>
+                        <span class="sale-price" *ngIf="product.sale">{{ product.sale | number:'1.0-0' }}đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Section -->
+            <div class="color-section" *ngIf="colorOptions.length > 0">
+                <div class="section-label">Màu sắc:</div>
+                <div class="color-options">
+                    <div class="color-circle" 
+                         *ngFor="let color of colorOptions"
+                         [style.background-color]="color.code"
+                         [class.selected]="selectedColor?.code === color.code"
+                         (click)="selectColor(color)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Size Section -->
+            <div class="size-section" *ngIf="product?.Size">
+                <div class="size-header">
+                    <span class="section-label">Kích thước:</span>
+                    <a href="javascript:void(0)" class="size-guide" (click)="toggleSizeGuide()">Hướng dẫn chọn size</a>
+                </div>
+                <div class="size-options">
+                    <button 
+                        *ngFor="let size of (product.Size || '').split('/')" 
+                        class="size-button" 
+                        [class.selected]="selectedSize === size"
+                        (click)="selectSize(size)">
+                        {{ size }}
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quantity Section -->
+            <div class="quantity-section">
+                <div class="section-label">Số lượng:</div>
+                <div class="quantity-controls">
+                    <button class="quantity-btn" (click)="decrementQuantity()">−</button>
+                    <input type="text" [value]="quantity" readonly class="quantity-input">
+                    <button class="quantity-btn" (click)="incrementQuantity()">+</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="add-to-cart-btn" (click)="addToCart()">THÊM VÀO GIỎ</button>
+                <button class="buy-now-btn" (click)="pay()">MUA NGAY</button>
+            </div>
+
+            <!-- Accordion Sections -->
+            <div class="accordion">
+
+                <div class="accordion-item">
+                    <button class="accordion-header" (click)="changeTab('policy')">
+                        <span>CHÍNH SÁCH ĐỔI TRẢ</span>
+                        <span class="accordion-icon">{{ activeTab === 'policy' ? '−' : '+' }}</span>
+                    </button>
+                    <div class="accordion-content policy-content" *ngIf="activeTab === 'policy'">
+                        <div class="policy-list">
+                            <div class="policy-item">
+                                Chat để được Dottie tư vấn ngay (8:30 - 22:00)
+                            </div>
+                            <div class="policy-item">
+                                Hỗ trợ đổi size trong 15 ngày
+                            </div>
+                            <div class="policy-item">
+                                Đổi trả online và tại cửa hàng
+                            </div>
+                            <div class="policy-item">
+                                Sản phẩm chất lượng, tự hào sản xuất tại Việt Nam
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" (click)="changeTab('description')">
+                        <span>MÔ TẢ SẢN PHẨM</span>
+                        <span class="accordion-icon">{{ activeTab === 'description' ? '−' : '+' }}</span>
+                    </button>
+                    <div class="accordion-content description-content" *ngIf="activeTab === 'description'">
+                        <div class="description-list">
+                            <div class="description-item">
+                                <span class="description-label">Mã sản phẩm:</span>
+                                <span class="description-value">{{ product.id }}</span>
+                            </div>
+                            <div class="description-item">
+                                <span class="description-label">Tên sản phẩm:</span>
+                                <span class="description-value">{{ product.name }}</span>
+                            </div>
+                            <div class="description-item">
+                                <span class="description-label">Giá:</span>
+                                <span class="description-value">{{ product.price | number:'1.0-0' }}đ</span>
+                            </div>
+                            <div class="description-item">
+                                <span class="description-label">Màu sắc:</span>
+                                <span class="description-value">{{ product.colors }}</span>
+                            </div>
+                            <div class="description-item">
+                                <span class="description-label">Kích thước:</span>
+                                <span class="description-value">{{ product.Size }}</span>
+                            </div>
+                            <div class="description-item">
+                                <span class="description-label">Tình trạng:</span>
+                                <span class="description-value">{{ product.Stock }}</span>
+                            </div>
+                            <div class="description-item">
+                                <span class="description-label">Chất liệu:</span>
+                                <span class="description-value">{{ product.material }}</span>
+                            </div>
+                            <div class="description-item" >
+                                <span class="description-label">Mô tả chi tiết:</span>
+                                <span class="description-value">{{ product.description }}</span>
+                            </div>
+                            <div class="description-item" >
+                                <span class="description-label">Bảo quản:</span>
+                                <span class="description-value">{{ product.care }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" (click)="changeTab('care')">
+                        <span>HƯỚNG DẪN BẢO QUẢN</span>
+                        <span class="accordion-icon">{{ activeTab === 'care' ? '−' : '+' }}</span>
+                    </button>
+                    <div class="accordion-content care-content" *ngIf="activeTab === 'care'">
+                        <div class="care-list">
+                            <div class="care-item">
+                                Không phơi sản phẩm dưới ánh nắng trực tiếp
+                            </div>
+                            <div class="care-item">
+                                Khuyến khích giặt tay sản phẩm mỏng
+                            </div>
+                            <div class="care-item">
+                                Khuyến khích ủi các sản phẩm ở nhiệt độ thấp
+                            </div>
+                            <div class="care-item">
+                                Khuyến khích giặt riêng với sản phẩm màu trắng
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading" *ngIf="isLoading">
+        <div class="loading-spinner"></div>
+        <p>Đang tải thông tin sản phẩm...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error" *ngIf="error">
+        <p>{{ error }}</p>
+        <button (click)="retryLoading()" class="retry-button">Thử lại</button>
+    </div>
+
+    <!-- Size Guide Popup -->
+    <div class="size-guide-popup" *ngIf="showSizeGuide">
+        <div class="popup-overlay" (click)="toggleSizeGuide()"></div>
+        <div class="popup-content">
+            <button class="close-button" (click)="toggleSizeGuide()">×</button>
+            <h3>Hướng dẫn chọn size</h3>
+            <div class="size-guide-image">
+                <img src="assets/images/size.png" alt="Size Guide">
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Notification Popup -->
+    <div class="cart-notification" *ngIf="showNotification">
+        <div class="notification-content">
+            <div class="notification-header">
+                <span class="success-icon">✓</span>
+                <span class="notification-title">Đã thêm vào giỏ hàng</span>
+                <button class="close-notification" (click)="hideNotification()">×</button>
+            </div>
+            <div class="notification-product">
+                <img [src]="currentImage" [alt]="product?.name">
+                <div class="product-info">
+                    <p class="product-name">{{ product?.name }}</p>
+                    <p class="product-variant">
+                        Size: {{ selectedSize }} | Màu: {{ selectedColor?.name }}
+                    </p>
+                    <p class="product-price" *ngIf="product">
+                        {{ product.sale ? (product.sale | number:'1.0-0') : (product.price | number:'1.0-0') }}đ × {{ quantity }}
+                    </p>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="continue-shopping" (click)="hideNotification()">Tiếp tục mua sắm</button>
+                <button class="view-cart" (click)="viewCart()">Xem giỏ hàng</button>
+            </div>
+        </div>
+    </div>
+</div>

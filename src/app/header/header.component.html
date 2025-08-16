@@ -1,0 +1,60 @@
+<header class="header">
+  <div class="header__top">
+    <div class="header__search" id="searchBox" (click)="activateSearch()">
+      <img class="header__search-icon" src="assets/images/glass.png" alt="Tìm kiếm">
+      <span class="header__search-text" id="searchText">Search</span>
+      <input type="text" 
+             id="searchInput" 
+             class="header__search-input hidden" 
+             [(ngModel)]="searchInput"
+             placeholder="Nhập từ khóa..." 
+             (blur)="deactivateSearch()"
+             (keyup)="onSearchEnter($event)">
+    </div>
+    <div class="header__logo">
+      <a class="header__logo-link" routerLink="/"><img class="header__logo-img" src="assets/images/logo.png" alt="Logo Lustre"></a>
+    </div>
+    <div class="header__actions">
+      <img class="header__action-icon" src="assets/images/bell.png" alt="Thông báo">
+      <div class="header__action-icon" (mouseenter)="showDropdown = true" (mouseleave)="showDropdown = false">
+        <img class="header__action-icon" src="assets/images/person.png" alt="Tài khoản" routerLink="/login">
+        <div class="header__dropdown" *ngIf="showDropdown">
+          <p class="header__dropdown-item">Thông tin: {{ user?.username }}</p>
+          <button class="header__dropdown-item" (click)="logout()">Đăng xuất</button>
+        </div>
+      </div>
+      <div class="header__cart">
+        <a class="header__cart-link" routerLink="/cart">
+          <img class="header__action-icon" src="assets/images/cart.png" alt="Giỏ hàng">
+        </a>
+        <span class="header__cart-count">{{ cartCount }}</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="header__nav">
+    <ul class="header__menu">
+      <li class="header__menu-item">
+        <a class="header__menu-link header__menu-link--dropdown" routerLink="/shop">SHOP</a>
+        <ul class="header__submenu">
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/shop/top">TOP</a></li>
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/shop/bas">BOTTOM & SKIRT</a></li>
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/shop/dress">DRESS</a></li>
+        </ul>
+      </li>
+      <li class="header__menu-item"><a class="header__menu-link" routerLink="/seller">BEST SELLERS</a></li>
+      <li class="header__menu-item"><a class="header__menu-link" routerLink="/hotitem">HOT ITEMS</a></li>
+      <li class="header__menu-item">
+        <a class="header__menu-link" routerLink="/collection">COLLECTIONS</a>
+        <ul class="header__submenu">
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/collection/cupid">CUPID CLICKS</a></li>
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/collection/breezy">BREEZY SPRING</a></li>     
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/collection/flair">GLOWING FLAIR</a></li>
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/collection/charm">TWINKLE CHARM</a></li>
+          <li class="header__submenu-item"><a class="header__submenu-link" routerLink="/collection/jolly">JOLLY JINGLE</a></li>
+        </ul>
+      </li>
+      <li class="header__menu-item"><a class="header__menu-link" routerLink="/sale">SALES</a></li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,42 @@
+<div class="register">
+  <div class="register__container">
+    <div class="register__tabs">
+      <span class="register__tab">
+        <a routerLink="/login" class="register__tab-link">Đăng nhập</a>
+      </span>
+      <span class="register__tab register__tab--active">Đăng ký</span>
+    </div>
+    <div class="register__form">
+      <form (ngSubmit)="onSubmit()">
+        <input class="register__input" 
+               type="text" 
+               [(ngModel)]="username" 
+               name="username" 
+               placeholder="Nhập tên đăng nhập" 
+               required>
+        <input class="register__input" 
+               type="email" 
+               [(ngModel)]="email" 
+               name="email" 
+               placeholder="Nhập email" 
+               required>
+        <input class="register__input" 
+               type="password" 
+               [(ngModel)]="password" 
+               name="password" 
+               placeholder="Nhập mật khẩu" 
+               required>
+        <p class="register__recaptcha">
+          This site is protected by reCAPTCHA and the Google 
+          <a class="register__link" href="https://policies.google.com/privacy">Privacy Policy</a> and 
+          <a class="register__link" href="https://policies.google.com/terms">Terms of Service</a> apply.
+        </p>
+        <button type="submit" class="register__button">Đăng ký</button>
+      </form>
+      <p class="register__switch">
+        Bạn đã có tài khoản? 
+        <a class="register__link" routerLink="/login">Đăng nhập</a>
+      </p>
+    </div>
+  </div>
+</div>

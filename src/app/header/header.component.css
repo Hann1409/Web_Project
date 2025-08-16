@@ -1,0 +1,440 @@
+/* Navbar */
+.header {
+  border-bottom: 1px solid #e0c5a7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  width: 100%;
+  position: relative;
+}
+
+/* Navbar Top */
+.header__top {
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  align-items: center;
+  padding: 15px 40px;
+  justify-content: center;
+  position: relative;
+}
+
+.header__search {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 40px;
+  z-index: 1000;
+}
+
+.header__search-input {
+  width: 200px;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.header__search-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.header__logo {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.header__logo-img {
+  height: 20px;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  position: relative;
+  right: 40px;
+  gap: 20px;
+  z-index: 10;
+}
+
+.header__action-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.header__action-icon:hover {
+  opacity: 0.8;
+}
+
+.header__cart {
+  position: relative;
+  display: inline-block;
+}
+
+.header__cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #e0c5a7;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Navbar Bottom */
+.header__nav {
+  width: 100%;
+  border-top: 1px solid #e0c5a7;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.header__menu {
+  list-style: none;
+  display: flex;
+  padding: 15px 0;
+  max-width: 1440px;
+  width: 100%;
+  justify-content: center;
+}
+
+.header__menu-item {
+  margin: 0 20px;
+  position: relative;
+  padding: 5px 0;
+}
+
+.header__menu-item::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+}
+
+.header__menu-link {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 5px 0;
+  position: relative;
+  transition: color 0.3s ease;
+  display: inline-block;
+}
+
+/* Improve the underline effect */
+.header__menu-link::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #e0c5a7;
+  transition: width 0.3s ease;
+}
+
+.header__menu-link:hover::before,
+.header__menu-item:hover .header__menu-link::before {
+  width: 100%;
+}
+
+/* Remove the previous after pseudo-element for non-dropdown links */
+.header__menu-link::after {
+  display: none;
+}
+
+/* Only show dropdown arrow for dropdown links */
+.header__menu-link--dropdown::after {
+  display: none;
+}
+
+/* Submenu */
+.header__submenu {
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: white;
+  min-width: 220px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  z-index: 1000;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  list-style: none;
+  padding: 8px 0;
+  margin-top: 15px;
+  pointer-events: none;
+}
+
+/* Show submenu on hover of both menu item and submenu */
+.header__menu-item:hover .header__submenu,
+.header__submenu:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+/* Ensure submenu stays visible when hovering between menu item and submenu */
+.header__menu-item:hover::after {
+  pointer-events: auto;
+}
+
+/* Remove dropdown arrow and adjust padding */
+.header__menu-link--dropdown {
+  position: relative;
+  padding-right: 5px;
+}
+
+.header__submenu-item {
+  margin: 0;
+  padding: 12px 25px;
+  display: block;
+  text-align: center;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.header__submenu-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  right: 15px;
+  height: 1px;
+  background-color: #f5f5f5;
+  transition: background-color 0.25s ease;
+}
+
+.header__submenu-item:last-child::after {
+  display: none;
+}
+
+.header__submenu-link {
+  color: #333;
+  font-size: 14px;
+  font-weight: 400;
+  display: block;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.header__submenu-item:hover {
+  background-color: #faf6f2;
+}
+
+.header__submenu-item:hover .header__submenu-link {
+  color: #e0c5a7;
+  transform: translateX(5px);
+}
+
+.header__submenu-item:hover::after {
+  background-color: transparent;
+}
+
+/* Utility class */
+.hidden {
+  display: none;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 1200px) {
+    .header__top {
+        padding: 12px 30px;
+    }
+
+    .header__search {
+        left: 30px;
+    }
+
+    .header__actions {
+        right: 30px;
+    }
+
+    .header__menu-item {
+        margin: 0 15px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .header__top {
+        padding: 10px 20px;
+    }
+
+    .header__search {
+        left: 20px;
+    }
+
+    .header__search-input {
+        width: 180px;
+    }
+
+    .header__actions {
+        right: 20px;
+        gap: 15px;
+    }
+
+    .header__menu-item {
+        margin: 0 12px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header__top {
+        padding: 8px 15px;
+    }
+
+    .header__search {
+        left: 15px;
+    }
+
+    .header__search-input {
+        width: 160px;
+    }
+
+    .header__actions {
+        right: 15px;
+        gap: 12px;
+    }
+
+    .header__menu {
+        padding: 10px 0;
+    }
+
+    .header__menu-item {
+        margin: 0 10px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .header__top {
+        padding: 8px 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header__search {
+        position: relative;
+        left: 0;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .header__search-input {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .header__logo {
+        order: 1;
+        flex: none;
+    }
+
+    .header__actions {
+        position: relative;
+        right: 0;
+        order: 2;
+    }
+
+    .header__menu {
+        padding: 8px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .header__menu-item {
+        margin: 0 8px;
+    }
+
+    .header__submenu {
+        left: 0;
+        transform: translateX(0) translateY(20px);
+    }
+
+    .header__menu-item:hover .header__submenu {
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .header__top {
+        padding: 6px 8px;
+    }
+
+    .header__actions {
+        gap: 10px;
+    }
+
+    .header__menu {
+        padding: 6px 0;
+    }
+
+    .header__menu-item {
+        margin: 0 6px;
+    }
+}
+
+.header__dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  padding: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Show dropdown on hover */
+.header__action-icon:hover + .header__dropdown,
+.header__dropdown:hover {
+  display: flex;
+}
+
+/* Dropdown items */
+.header__dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.header__dropdown-item:hover {
+  background-color: #f0f0f0;
+}

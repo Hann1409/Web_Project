@@ -1,0 +1,96 @@
+.payment {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.payment__title {
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.payment__section {
+  margin: 0 auto 30px;
+  padding: 0 20px;
+}
+
+.payment__heading {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.payment__list {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.payment__item {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.payment__bank-info {
+  list-style: none;
+  padding-left: 0;
+}
+
+.payment__bank-item {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.payment__bank-item::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .payment {
+    padding: 15px;
+  }
+
+  .payment__title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .payment__section {
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+
+  .payment__heading {
+    font-size: 16px;
+  }
+
+  .payment__item,
+  .payment__bank-item {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .payment__title {
+    font-size: 18px;
+  }
+
+  .payment__heading {
+    font-size: 15px;
+  }
+
+  .payment__item,
+  .payment__bank-item {
+    font-size: 12px;
+  }
+}

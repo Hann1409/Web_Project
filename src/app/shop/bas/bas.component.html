@@ -1,0 +1,79 @@
+<div class="shop">
+    <div class="shop__header">
+        <h1>BOTTOM AND SKIRT</h1>
+    </div>
+
+    <div class="shop__filters">
+        <div class="categories">
+            <button *ngFor="let category of categories" 
+                    [class.active]="selectedCategory === category"
+                    (click)="filterProducts(category)">
+                {{ category }}
+            </button>
+        </div>
+    </div>
+
+    <div class="shop__sort-bar">
+        <div class="product-count">
+            {{ filteredProducts.length }} sản phẩm 
+        </div>
+        <div class="sort-select">
+            <label for="sort">Sắp xếp theo:</label>
+            <select id="sort" [(ngModel)]="selectedSort" (change)="sortProducts()">
+                <option value="default">Mặc định</option>
+                <option value="priceAsc">Giá: Thấp đến cao</option>
+                <option value="priceDesc">Giá: Cao đến thấp</option>
+                <option value="nameAsc">Tên: A-Z</option>
+                <option value="nameDesc">Tên: Z-A</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="products__grid" *ngIf="!isLoading && !error">
+        <div class="products__item" *ngFor="let product of filteredProducts" [class.sale]="product.sale" (click)="navigateToDetail(product.id)">
+            <div class="product-link">
+                <div class="product__image-container">
+                    <div class="product__image" 
+                         (mouseenter)="showSecondImage(product)"
+                         (mouseleave)="showFirstImage(product)">
+                        <img [src]="getDisplayImage(product)" 
+                             [alt]="product.name" 
+                             class="product-img">
+                    </div>
+                    <span class="sale-badge" *ngIf="product.sale">SALE</span>
+                </div>
+                <div class="products__info">
+                    <h3>{{ product.name }}</h3>
+                    <div class="products__price">
+                        <div class="price-wrapper">
+                            <span class="current-price" [class.sale]="product.sale">{{ product.price|number:'1.0-0' }}đ</span>
+                            <span class="sale-price" *ngIf="product.sale">{{ product.sale|number:'1.0-0' }}đ</span>
+                        </div>
+                    </div>
+                    <div class="products__details">
+                        <span class="stock" [class.in-stock]="product.Stock === 'Còn hàng'">{{ product.Stock }}</span>
+                        <span class="size">{{ product.Size }}</span>
+                    </div>
+                    <div class="product__colors">
+                        <span class="color-label">Màu:</span>
+                        <span class="color-value">{{ product.colors }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" *ngIf="isLoading">
+        <div class="loading-spinner"></div>
+        <p>Đang tải sản phẩm...</p>
+    </div>
+
+    <div class="error-message" *ngIf="error">
+        <p>{{ error }}</p>
+        <button (click)="retryLoading()" class="retry-button">Thử lại</button>
+    </div>
+
+    <div class="no-products" *ngIf="!isLoading && !error && filteredProducts.length === 0">
+        <p>Không tìm thấy sản phẩm nào</p>
+    </div>
+</div>

@@ -1,0 +1,190 @@
+<div class="pay">
+    <div class="pay__header">XÁC NHẬN ĐƠN HÀNG</div>
+
+    <div class="pay__container">
+        <!-- Shipping Information Section -->
+        <div class="pay__box">
+            <h3 class="pay__title">Thông tin giao hàng</h3>
+            <div class="pay__input-group">
+                <input type="text" [(ngModel)]="orderInfo.firstName" placeholder="Họ" class="pay__input">
+                <input type="text" [(ngModel)]="orderInfo.lastName" placeholder="Tên" class="pay__input">
+            </div>
+            <input type="text" [(ngModel)]="orderInfo.email" placeholder="Email" class="pay__input">
+            <input type="text" [(ngModel)]="orderInfo.phone" placeholder="SĐT" class="pay__input">
+            <input type="text" [(ngModel)]="orderInfo.address" placeholder="Địa chỉ" class="pay__input">
+            
+            <h3 class="pay__title">Phương thức thanh toán</h3>
+            <div class="pay__radio-group">
+                <p class="pay__radio-option">
+                    <input type="radio" name="payment" [(ngModel)]="orderInfo.paymentMethod" value="cod" class="pay__radio">
+                    Thanh toán khi giao hàng
+                </p>
+                <p class="pay__radio-option">
+                    <input type="radio" name="payment" [(ngModel)]="orderInfo.paymentMethod" value="ewallet" class="pay__radio">
+                    Thanh toán qua ví điện tử
+                </p>
+                <p class="pay__radio-option">
+                    <input type="radio" name="payment" [(ngModel)]="orderInfo.paymentMethod" value="bank" class="pay__radio">
+                    Chuyển khoản ngân hàng
+                </p>
+            </div>
+        </div>
+
+        <!-- Order Summary Section -->
+        <div class="pay__box pay__box--summary">
+            <h3 class="pay__title">Đơn hàng của bạn</h3>
+            <div class="pay__table-container">
+                <table class="pay__table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Thông tin</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let product of checkoutProducts">
+                            <td>
+                                <img [src]="product.image" [alt]="product.title" class="pay__product-image">
+                            </td>
+                            <td class="pay__product-info">
+                                <h4 class="pay__product-name">{{product.title}}</h4>
+                                <span class="pay__variant-item">
+                                    <strong>Mã SP:</strong> {{product.code}}
+                                </span>
+                                <div class="pay__product-variants">
+                                    <span class="pay__variant-item">
+                                        <strong>Size:</strong> {{product.size}}
+                                    </span>
+                                    <span class="pay__variant-item">
+                                        <strong>Màu:</strong>
+                                        {{product.color.name}}
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="pay__quantity">{{product.quantity}}</td>
+                            <td class="pay__price">{{formatPrice(product.price || 0)}}đ</td>
+                            <td class="pay__total">{{formatPrice((product.price * product.quantity) || 0)}}đ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="pay__title">Mã giảm giá</h3>
+            <div class="pay__discount">
+                <input type="text" [(ngModel)]="discountCode" placeholder="Nhập mã giảm giá" class="pay__input pay__input--discount">
+                <button (click)="applyDiscount()" class="pay__button pay__button--apply">Áp dụng</button>
+            </div>
+
+            <div class="pay__summary">
+                <h3 class="pay__title">Thông tin đơn hàng</h3>
+                <p class="pay__info">Số lượng: <span>{{totalQuantity}}</span></p>
+                <p class="pay__info">Tạm tính: <span>{{formatPrice(subtotal || 0)}}đ</span></p>
+                <p class="pay__info">Phí vận chuyển: Miễn phí</p>
+                <p class="pay__info">Tổng cộng: <span>{{formatPrice(totalPrice || 0)}}đ</span></p>
+                <button (click)="completeOrder()" class="pay__button pay__button--checkout">HOÀN TẤT ĐƠN HÀNG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Popup -->
+    <div class="pay__popup" *ngIf="showConfirmation">
+        <div class="pay__popup-overlay" (click)="closePopup()"></div>
+        <div class="pay__popup-content">
+            <button class="pay__popup-close" (click)="closePopup()">×</button>
+            
+            <div class="pay__popup-header">
+                <img src="assets/images/logo.png" alt="Success" class="pay__popup-icon">
+                <h2 class="pay__popup-title">Đặt hàng thành công!</h2>
+                <p class="pay__popup-subtitle">Cảm ơn bạn đã mua hàng tại Lustre</p>
+            </div>
+
+            <div class="pay__popup-body">
+                <div class="pay__popup-section">
+                    <h3 class="pay__popup-section-title">Thông tin đơn hàng</h3>
+                    <div class="pay__popup-info">
+                        <p><strong>Mã đơn hàng:</strong> #{{orderNumber}}</p>
+                        <p><strong>Ngày đặt:</strong> {{orderDate | date:'dd/MM/yyyy HH:mm'}}</p>
+                        <p><strong>Trạng thái:</strong> <span class="pay__popup-status">Đang xử lý</span></p>
+                    </div>
+                </div>
+
+                <div class="pay__popup-section">
+                    <h3 class="pay__popup-section-title">Thông tin người nhận</h3>
+                    <div class="pay__popup-info">
+                        <p><strong>Họ tên:</strong> {{orderInfo.firstName}} {{orderInfo.lastName}}</p>
+                        <p><strong>Email:</strong> {{orderInfo.email}}</p>
+                        <p><strong>Số điện thoại:</strong> {{orderInfo.phone}}</p>
+                        <p><strong>Địa chỉ:</strong> {{orderInfo.address}}</p>
+                    </div>
+                </div>
+
+                <div class="pay__popup-section">
+                    <h3 class="pay__popup-section-title">Chi tiết đơn hàng</h3>
+                    <div class="pay__popup-table-wrapper">
+                        <table class="pay__popup-table">
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Thông tin</th>
+                                    <th>Số lượng</th>
+                                    <th>Đơn giá</th>
+                                    <th>Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let product of checkoutProducts">
+                                    <td>
+                                        <img [src]="product.image" [alt]="product.title" class="pay__popup-product-image">
+                                    </td>
+                                    <td class="pay__popup-product-info">
+                                        <h4 class="pay__popup-product-name">{{product.title}}</h4>
+                                        <p class="pay__popup-product-code">Mã SP: {{product.code}}</p>
+                                        <div class="pay__popup-variants">
+                                            <span><strong>Size:</strong> {{product.size}}</span>
+                                            <span>
+                                                <strong>Màu:</strong>
+                                                <span class="pay__popup-color" [style.backgroundColor]="product.color.code"></span>
+                                                {{product.color.name}}
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>{{product.quantity}}</td>
+                                    <td>{{formatPrice(product.price || 0)}}đ</td>
+                                    <td>{{formatPrice((product.price * product.quantity) || 0)}}đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pay__popup-summary">
+                    <div class="pay__popup-total-row">
+                        <span>Tạm tính:</span>
+                        <span>{{formatPrice(subtotal || 0)}}đ</span>
+                    </div>
+                    <div class="pay__popup-total-row">
+                        <span>Giảm giá:</span>
+                        <span>-{{formatPrice(orderInfo.discount || 0)}}đ</span>
+                    </div>
+                    <div class="pay__popup-total-row">
+                        <span>Phí vận chuyển:</span>
+                        <span>Miễn phí</span>
+                    </div>
+                    <div class="pay__popup-total-row pay__popup-final">
+                        <span>Tổng cộng:</span>
+                        <span>{{formatPrice(totalPrice || 0)}}đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pay__popup-actions">
+                <button (click)="continueShopping()" class="pay__popup-button">
+                    Tiếp tục mua sắm
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+  <div class="search">
+  <div class="search__container">
+    <h2 class="search__title">Search Results:</h2>
+    <p class="search__count">Có <span>{{filteredProducts.length}}</span> kết quả tìm kiếm</p>
+    
+    <input 
+      type="text" 
+      class="search__input" 
+      [(ngModel)]="searchQuery"
+      (input)="onSearchInput()"
+      placeholder="Nhập từ khóa tìm kiếm...">
+
+    <div class="products__grid" *ngIf="!isLoading && !error">
+      <div class="products__item" *ngFor="let product of filteredProducts" [class.sale]="product.sale" (click)="navigateToDetail(product.id)">        
+        <div class="product-link">
+          <div class="product__image-container">
+            <div class="product__image" 
+                 (mouseenter)="showSecondImage(product)"
+                 (mouseleave)="showFirstImage(product)">
+              <img [src]="getDisplayImage(product)" 
+                   [alt]="product.name" 
+                   class="product-img">
+            </div>
+            <span class="sale-badge" *ngIf="product.sale">SALE</span>
+          </div>
+          <div class="products__info">
+            <h3>{{ product.name }}</h3>
+            <div class="products__price">
+              <div class="price-wrapper">
+                <span class="current-price" [class.sale]="product.sale">{{ product.price | number:'1.0-0' }}đ</span>
+                <span class="sale-price" *ngIf="product.sale">{{ product.sale | number:'1.0-0' }}đ</span>
+              </div>
+            </div>
+            <div class="products__details">
+              <span class="stock" [class.in-stock]="product.Stock === 'Còn hàng'">{{ product.Stock }}</span>
+              <span class="size">{{ product.Size }}</span>
+            </div>
+            <div class="product__colors">
+              <span class="color-label">Màu:</span>
+              <span class="color-value">{{ product.colors }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredProducts.length === 0" class="search__no-results">
+      Không tìm thấy sản phẩm nào
+    </div>
+  </div>

@@ -1,0 +1,639 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base styles */
+.pay {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+/* Header */
+.pay__header {
+    background-color: #d4af91;
+    text-align: center;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Container */
+.pay__container {
+    display: flex;
+    width: 80%;
+    max-width: 1440px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+/* Box */
+.pay__box {
+    border: 2px solid #d4af91;
+    padding: 20px;
+    flex: 1;
+}
+
+
+/* Title */
+.pay__title {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Input styles */
+.pay__input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.pay__input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d4af91;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+.pay__input--discount {
+    flex: 1;
+}
+
+/* Radio group */
+.pay__radio-group {
+    margin-top: 10px;
+}
+
+.pay__radio-option {
+    margin: 10px;
+}
+
+.pay__radio {
+    accent-color: #d4af91;
+    margin-right: 8px;
+}
+
+/* Table styles */
+.pay__table-container {
+    margin: 15px 0;
+}
+
+.pay__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.pay__table th,
+.pay__table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.pay__table th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+}
+
+.pay__product-image {
+    width: 80px;
+    height: auto;
+    object-fit: cover;
+}
+
+.pay__product-info {
+    min-width: 200px;
+}
+
+.pay__product-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.pay__product-code {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.pay__product-variants {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pay__variant-item {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pay__variant-item strong {
+    color: #333;
+    min-width: 45px;
+}
+
+.pay__color-preview {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.pay__quantity,
+.pay__price,
+.pay__total {
+    font-size: 15px;
+    color: #333;
+}
+
+.pay__total {
+    font-weight: 500;
+}
+
+/* Discount section */
+.pay__discount {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+/* Summary section */
+.pay__summary {
+    margin-top: 20px;
+}
+
+.pay__info {
+    margin: 10px 0;
+    line-height: 1.4;
+}
+
+/* Button styles */
+.pay__button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #d4af91;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.pay__button--apply {
+    padding: 8px 15px;
+}
+
+.pay__button--checkout {
+    width: 100%;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.pay__button--continue {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.pay__button:hover {
+    background-color: #c19a7b;
+}
+
+/* Confirmation styles */
+.pay__confirmation {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.pay__confirmation-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.pay__confirmation-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.pay__confirmation-title {
+    color: #28a745;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.pay__confirmation-subtitle {
+    color: #666;
+    font-size: 16px;
+}
+
+.pay__confirmation-section {
+    margin-bottom: 30px;
+}
+
+.pay__confirmation-section-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #d4af91;
+}
+
+.pay__confirmation-info {
+    line-height: 1.6;
+}
+
+.pay__confirmation-info p {
+    margin-bottom: 8px;
+}
+
+.pay__status {
+    color: #f0ad4e;
+    font-weight: 500;
+}
+
+.pay__confirmation-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.pay__confirmation-table th,
+.pay__confirmation-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.pay__confirmation-product-image {
+    width: 70px;
+    height: auto;
+}
+
+.pay__confirmation-product-info {
+    min-width: 200px;
+}
+
+.pay__confirmation-product-name {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.pay__confirmation-product-code {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.pay__confirmation-variants {
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pay__confirmation-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+}
+
+.pay__confirmation-summary {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+}
+
+.pay__confirmation-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.pay__confirmation-final {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #d4af91;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.pay__confirmation-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .pay__container {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .pay__input-group {
+        flex-direction: column;
+    }
+
+    .pay__table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .pay__product-image {
+        width: 60px;
+    }
+
+    .pay__product-info {
+        min-width: 150px;
+    }
+
+    .pay__product-name {
+        font-size: 14px;
+    }
+
+    .pay__product-code,
+    .pay__variant-item {
+        font-size: 13px;
+    }
+
+    .pay__quantity,
+    .pay__price,
+    .pay__total {
+        font-size: 14px;
+    }
+
+    .pay__confirmation {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .pay__confirmation-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .pay__confirmation-product-info {
+        min-width: 150px;
+    }
+}
+
+/* Animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Additional Angular-specific styles */
+.ng-invalid.ng-touched {
+    border-color: #ff4444;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Popup Styles */
+.pay__popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pay__popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.pay__popup-content {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    overflow-y: auto;
+    z-index: 1001;
+    animation: slideIn 0.3s ease-out;
+}
+
+.pay__popup-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+}
+
+.pay__popup-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.pay__popup-icon {
+    width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.pay__popup-title {
+    color: #28a745;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.pay__popup-subtitle {
+    color: #666;
+    font-size: 16px;
+}
+
+.pay__popup-section {
+    margin-bottom: 25px;
+}
+
+.pay__popup-section-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #d4af91;
+}
+
+.pay__popup-info {
+    line-height: 1.6;
+}
+
+.pay__popup-info p {
+    margin-bottom: 8px;
+}
+
+.pay__popup-status {
+    color: #f0ad4e;
+    font-weight: 500;
+}
+
+.pay__popup-table-wrapper {
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.pay__popup-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pay__popup-table th,
+.pay__popup-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.pay__popup-product-image {
+    width: 70px;
+    height: auto;
+}
+
+.pay__popup-product-info {
+    min-width: 200px;
+}
+
+.pay__popup-product-name {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.pay__popup-product-code {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.pay__popup-variants {
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pay__popup-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+}
+
+.pay__popup-summary {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+}
+
+.pay__popup-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.pay__popup-final {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #d4af91;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.pay__popup-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.pay__popup-button {
+    padding: 12px 30px;
+    background-color: #d4af91;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.pay__popup-button:hover {
+    background-color: #c19a7b;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .pay__popup-content {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .pay__popup-product-info {
+        min-width: 150px;
+    }
+}
